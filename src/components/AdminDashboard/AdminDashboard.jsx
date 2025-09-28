@@ -55,7 +55,7 @@ const AdminDashboard = () => {
     setSelectedUser(user);
   };
 
-  // Health tips based on diseases
+
   const renderHealthTips = (user) => {
     const diseaseBasedTips = {
       diabetes: [
@@ -151,7 +151,7 @@ const AdminDashboard = () => {
       <h1>Admin Dashboard</h1>
       <p>Manage the system and view user data.</p>
 
-      {/* Form for adding new users */}
+      {}
       <form className="user-form" onSubmit={handleAddUser}>
         <h2>Add New User</h2>
         <input
@@ -210,7 +210,7 @@ const AdminDashboard = () => {
         <button type="submit">Add User</button>
       </form>
 
-      {/* Display list of users */}
+      {}
       <div className="user-list">
         {users.map((user) => (
           <div key={user.id} className="user-item">
@@ -231,7 +231,7 @@ const AdminDashboard = () => {
         ))}
       </div>
 
-      {/* Health Tips Section */}
+      {}
       {selectedUser && (
         <div className="health-tips-section">
           <h2>Health Tips for {selectedUser.name}</h2>

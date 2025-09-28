@@ -1,10 +1,11 @@
-import React from 'react';
+ import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Home from './components/Home/Home';
 import SymptomChecker from './components/SymptomChecker/SymptomChecker';
 import DiseaseInfo from './components/DiseaseInfo/DiseaseInfo';
 import AdminDashboard from './components/AdminDashboard/AdminDashboard';
 import AppointmentManager from './components/AppointmentManager/AppointmentManager';
+
 import './App.css';
 
 const App = () => {

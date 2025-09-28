@@ -3,8 +3,7 @@ import './DiseaseInfo.css';
 
 const DiseaseInfo = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedDisease, setSelectedDisease] = useState(null);
-  const [showRecommendations, setShowRecommendations] = useState(false);
+  const [selectedDiseaseKey, setSelectedDiseaseKey] = useState(null);
 
   const diseases = {
     flu: {
@@ -112,7 +111,6 @@ const DiseaseInfo = () => {
       whenToSeeDoctor: 'If experiencing health problems related to obesity, such as diabetes or heart disease.',
       dosages: 'Lifestyle changes, medications, and in some cases, surgery.'
     },
-    // Add more diseases here
   };
 
   const handleSearchChange = (event) => {
@@ -120,12 +118,7 @@ const DiseaseInfo = () => {
   };
 
   const handleDiseaseClick = (diseaseKey) => {
-    setSelectedDisease(diseases[diseaseKey]);
-    setShowRecommendations(false);
-  };
-
-  const handleShowRecommendations = () => {
-    setShowRecommendations(true);
+    setSelectedDiseaseKey(prevKey => prevKey === diseaseKey ? null : diseaseKey);
   };
 
   const filteredDiseases = Object.keys(diseases).filter(diseaseKey =>
@@ -144,29 +137,34 @@ const DiseaseInfo = () => {
         className="search-input"
       />
       <div className="disease-list">
-        {filteredDiseases.map((diseaseKey) => (
-          <div
-            key={diseaseKey}
-            className="disease-item"
-            onClick={() => handleDiseaseClick(diseaseKey)}
-          >
-            {diseases[diseaseKey].name}
-          </div>
-        ))}
+        {filteredDiseases.map((diseaseKey) => {
+          const disease = diseases[diseaseKey];
+          const isSelected = selectedDiseaseKey === diseaseKey;
+
+          return (
+            <React.Fragment key={diseaseKey}>
+              <div
+                className={`disease-item ${isSelected ? 'selected' : ''}`}
+                onClick={() => handleDiseaseClick(diseaseKey)}
+              >
+                {disease.name}
+              </div>
+              
+              {}
+              {isSelected && (
+                <div className="disease-details-inline">
+                  <h2>{disease.name}</h2>
+                  <p><strong>Description:</strong> {disease.description}</p>
+                  <p><strong>How it occurs:</strong> {disease.occurrence}</p>
+                  <p><strong>When to reach a doctor:</strong> {disease.whenToSeeDoctor}</p>
+                  <p><strong>Medical dosages:</strong> {disease.dosages}</p>
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
-      {selectedDisease && (
-        <div className="disease-details">
-          <h2>{selectedDisease.name}</h2>
-          <p><strong>Description:</strong> {selectedDisease.description}</p>
-          <p><strong>How it occurs:</strong> {selectedDisease.occurrence}</p>
-          <p><strong>When to reach a doctor:</strong> {selectedDisease.whenToSeeDoctor}</p>
-          <p><strong>Medical dosages:</strong> {selectedDisease.dosages}</p>
-          <button onClick={handleShowRecommendations} className="recommendations-button">
-            Show Treatment Recommendations
-          </button>
-          {showRecommendations && <TreatmentRecommendations disease={selectedDisease} />}
-        </div>
-      )}
+      {}
     </div>
   );
 };

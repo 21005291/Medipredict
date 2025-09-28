@@ -33,11 +33,36 @@
   padding: 15px;
   border-radius: 5px;
   cursor: pointer;
+  transition: background-color 0.3s;
 }
 
-.disease-item:hover {
+.disease-item:hover, .disease-item.selected {
   background-color: #e0e0e0;
 }
+
+
+.disease-details-inline {
+  margin: -10px 0 20px 0; 
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  background-color: #f0f8ff; 
+  text-align: left;
+}
+
+.disease-details-inline h2 {
+  color: #2196F3;
+  margin-top: 0;
+  font-size: 1.3em;
+}
+
+.disease-details-inline p {
+  font-size: 1em;
+  color: #333;
+  margin: 5px 0;
+}
+
 
 .disease-details {
   margin-top: 20px;

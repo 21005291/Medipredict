@@ -5,8 +5,8 @@ import './Home.css';
 const Home = () => {
   return (
     <div className="home-container">
-      <h1>Welcome to the Medical Recommendation System</h1>
-      <p>Get personalized medical recommendations based on your symptoms.</p>
+      <h1>Medical Recommendation and Care System</h1>
+      <p>  Get personalized medical recommendations based on your symptoms  </p>
       <div className="button-container">
         <Link to="/symptom-checker" className="button">Symptom Checker</Link>
         <Link to="/disease-info" className="button">Disease Information</Link>
